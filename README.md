@@ -10,6 +10,7 @@ Plataforma de RPG Solo com Narrador IA, suportando múltiplos sistemas (D&D, Cyb
 - **SQLite** (Banco de dados padrão)
 - **python-dotenv** (Gerenciamento de variáveis de ambiente)
 - **CORS Headers** (Integração Frontend-Backend)
+- **OpenRouter API** (Integração com LLMs)
 
 ### Frontend
 - **React 18** (via Vite)
@@ -18,6 +19,40 @@ Plataforma de RPG Solo com Narrador IA, suportando múltiplos sistemas (D&D, Cyb
 - **Axios** (Requisições HTTP)
 - **Lucide React** (Ícones)
 - **React Markdown** (Renderização de texto rico)
+
+## 🤖 Modelo de Inteligência Artificial
+
+O projeto utiliza a API do **OpenRouter** para se conectar a diversos Modelos de Linguagem (LLMs).
+
+- **Modelo Padrão**: `openrouter/free` (Modelos gratuitos disponíveis no OpenRouter, como Mistral 7B, Gemma, etc.).
+- **Configuração**: O modelo pode ser alterado facilmente através da variável de ambiente `OPENROUTER_MODEL` no arquivo `.env`.
+- **Flexibilidade**: O sistema suporta qualquer modelo compatível com a API do OpenRouter (GPT-4, Claude 3.5 Sonnet, Llama 3, etc.).
+- **Sistema de Prompts**: Os prompts são dinamicamente ajustados com base no sistema de RPG escolhido (D&D, Cyberpunk, Vampiro, GURPS), garantindo que a IA adote a "persona" correta do narrador.
+
+## 📂 Estrutura do Repositório
+
+```text
+RPG Solo/
+├── rpg_backend/            # Backend Django
+│   ├── rpg_backend/        # Configurações do projeto (settings, urls)
+│   ├── world_engine/       # App principal (models, views, ai_service)
+│   ├── manage.py           # Script de gerenciamento Django
+│   └── tests/              # Testes automatizados
+│
+├── rpg-frontend/           # Frontend React + Vite
+│   ├── src/
+│   │   ├── components/     # Componentes React (CharacterSheet, CombatOverlay, etc.)
+│   │   ├── utils/          # Utilitários (sound.ts, api.ts)
+│   │   ├── App.tsx         # Componente principal
+│   │   └── main.tsx        # Ponto de entrada
+│   ├── public/             # Assets estáticos (imagens, sons)
+│   └── index.html          # HTML principal
+│
+├── requirements.txt        # Dependências Python
+├── BUSINESS_RULES.md       # Documentação de Regras de Negócio
+├── README.md               # Documentação Principal
+└── .env                    # Variáveis de Ambiente (NÃO COMITADO)
+```
 
 ## 📋 Pré-requisitos
 
